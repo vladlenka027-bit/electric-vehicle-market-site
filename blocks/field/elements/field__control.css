@@ -1,0 +1,6 @@
+.field__control {
+  width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem;
+  font: inherit; color: var(--color-text);
+  background: var(--color-surface); border: 2px solid var(--color-border); border-radius: var(--radius);
+}
+.field__control:hover { border-color: var(--color-muted); }

@@ -1,0 +1,1 @@
+.breadcrumbs__item + .breadcrumbs__item::before { content: "/"; margin-right: var(--space-2); opacity: 0.6; }

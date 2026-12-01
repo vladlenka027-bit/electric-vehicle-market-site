@@ -1,0 +1,2 @@
+.field.field--hero { max-width: 28rem; margin-top: var(--space-4); }
+.field--hero .field__label { color: var(--color-on-dark); }

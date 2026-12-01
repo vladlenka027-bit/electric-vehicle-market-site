@@ -1,0 +1,4 @@
+.loader { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); color: var(--color-muted); }
+.loader::before { content: ""; width: 1.5rem; height: 1.5rem; border: 3px solid var(--color-border); border-top-color: var(--color-primary); border-radius: 50%; animation: loader-spin 0.9s linear infinite; }
+@keyframes loader-spin { to { transform: rotate(360deg); } }
+.loader[hidden] { display: none; }

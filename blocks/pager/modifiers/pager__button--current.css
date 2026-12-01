@@ -1,0 +1,1 @@
+.pager__button.pager__button--current { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-dark); }
