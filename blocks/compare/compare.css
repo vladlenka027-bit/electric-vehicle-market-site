@@ -1,0 +1,9 @@
+.compare { width: 100%; border-collapse: collapse; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+@media (max-width: 767px) {
+  .compare, .compare__body, .compare__row, .compare__cell { display: block; width: 100%; }
+  .compare__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare__row { margin-bottom: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); padding: var(--space-2) var(--space-3); }
+  .compare__cell { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-1) 0; text-align: right; }
+  .compare__cell::before { content: attr(data-label); font-weight: 600; text-align: left; color: var(--color-muted); }
+  .compare { border: 0; background: transparent; }
+}

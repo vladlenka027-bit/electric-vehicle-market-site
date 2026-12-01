@@ -1,0 +1,3 @@
+.chart__frame { position: relative; height: 18rem; }
+@media (min-width: 768px) { .chart__frame { height: 24rem; } }
+.chart__frame canvas { width: 100% !important; height: 100% !important; }
