@@ -1,0 +1,2 @@
+.button.button--ghost { background: transparent; border-color: var(--color-border); color: var(--color-secondary); }
+.button.button--ghost:hover { border-color: var(--color-primary); color: var(--color-primary); }

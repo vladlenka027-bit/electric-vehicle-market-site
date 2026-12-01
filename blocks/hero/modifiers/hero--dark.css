@@ -1,0 +1,5 @@
+.hero.hero--dark { background: var(--color-secondary); color: var(--color-on-dark); }
+.hero--dark .hero__title { color: var(--color-on-dark); }
+.hero--dark .hero__eyebrow { color: var(--color-accent); }
+.hero--dark .hero__lead { color: var(--color-on-dark-muted); }
+.hero--dark a { color: var(--color-on-dark); }

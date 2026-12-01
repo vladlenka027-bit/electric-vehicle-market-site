@@ -1,0 +1,1 @@
+@media (min-width: 768px) { .cards.cards--three { grid-template-columns: repeat(3, 1fr); } }

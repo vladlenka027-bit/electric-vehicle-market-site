@@ -1,0 +1,2 @@
+.split__media { margin: 0; }
+.split__media img { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; }
