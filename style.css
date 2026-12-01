@@ -1,0 +1,201 @@
+/* Единая точка подключения блоков (Nested БЭМ: block__element--modifier).
+   Порядок: блок -> elements/ -> modifiers/. */
+
+/* page */
+@import url("blocks/page/page.css");
+@import url("blocks/page/elements/page__main.css");
+@import url("blocks/page/modifiers/page--modal-open.css");
+
+/* container */
+@import url("blocks/container/container.css");
+
+/* visually-hidden */
+@import url("blocks/visually-hidden/visually-hidden.css");
+
+/* skip-link */
+@import url("blocks/skip-link/skip-link.css");
+
+/* header */
+@import url("blocks/header/header.css");
+@import url("blocks/header/elements/header__inner.css");
+@import url("blocks/header/elements/header__logo.css");
+@import url("blocks/header/elements/header__logo-mark.css");
+@import url("blocks/header/elements/header__burger.css");
+@import url("blocks/header/elements/header__burger-line.css");
+@import url("blocks/header/elements/header__nav.css");
+@import url("blocks/header/modifiers/header__nav--open.css");
+
+/* nav */
+@import url("blocks/nav/nav.css");
+@import url("blocks/nav/elements/nav__list.css");
+@import url("blocks/nav/elements/nav__item.css");
+@import url("blocks/nav/elements/nav__link.css");
+@import url("blocks/nav/modifiers/nav__link--current.css");
+
+/* hero */
+@import url("blocks/hero/hero.css");
+@import url("blocks/hero/elements/hero__inner.css");
+@import url("blocks/hero/elements/hero__body.css");
+@import url("blocks/hero/elements/hero__eyebrow.css");
+@import url("blocks/hero/elements/hero__title.css");
+@import url("blocks/hero/elements/hero__lead.css");
+@import url("blocks/hero/elements/hero__media.css");
+@import url("blocks/hero/elements/hero__image.css");
+@import url("blocks/hero/elements/hero__actions.css");
+@import url("blocks/hero/modifiers/hero--dark.css");
+@import url("blocks/hero/modifiers/hero--compact.css");
+
+/* section */
+@import url("blocks/section/section.css");
+@import url("blocks/section/elements/section__head.css");
+@import url("blocks/section/elements/section__title.css");
+@import url("blocks/section/elements/section__lead.css");
+@import url("blocks/section/elements/section__footer.css");
+@import url("blocks/section/modifiers/section--alt.css");
+@import url("blocks/section/modifiers/section--cta.css");
+
+/* split */
+@import url("blocks/split/split.css");
+@import url("blocks/split/elements/split__text.css");
+@import url("blocks/split/elements/split__media.css");
+@import url("blocks/split/modifiers/split--reverse.css");
+
+/* stats */
+@import url("blocks/stats/stats.css");
+@import url("blocks/stats/modifiers/stats--two.css");
+
+/* stat */
+@import url("blocks/stat/stat.css");
+@import url("blocks/stat/elements/stat__value.css");
+@import url("blocks/stat/elements/stat__label.css");
+@import url("blocks/stat/elements/stat__note.css");
+@import url("blocks/stat/modifiers/stat--on-dark.css");
+@import url("blocks/stat/modifiers/stat--large.css");
+
+/* cards */
+@import url("blocks/cards/cards.css");
+@import url("blocks/cards/modifiers/cards--three.css");
+
+/* card */
+@import url("blocks/card/card.css");
+@import url("blocks/card/elements/card__title.css");
+@import url("blocks/card/elements/card__text.css");
+@import url("blocks/card/elements/card__meta.css");
+@import url("blocks/card/elements/card__link.css");
+@import url("blocks/card/elements/card__badge.css");
+@import url("blocks/card/elements/card__rank.css");
+@import url("blocks/card/modifiers/card--accent.css");
+@import url("blocks/card/modifiers/card--leader.css");
+
+/* button */
+@import url("blocks/button/button.css");
+@import url("blocks/button/modifiers/button--primary.css");
+@import url("blocks/button/modifiers/button--accent.css");
+@import url("blocks/button/modifiers/button--ghost.css");
+@import url("blocks/button/modifiers/button--on-dark.css");
+@import url("blocks/button/modifiers/button--small.css");
+@import url("blocks/button/modifiers/button--active.css");
+
+/* field */
+@import url("blocks/field/field.css");
+@import url("blocks/field/elements/field__label.css");
+@import url("blocks/field/elements/field__control.css");
+@import url("blocks/field/elements/field__hint.css");
+@import url("blocks/field/modifiers/field--hero.css");
+
+/* toolbar */
+@import url("blocks/toolbar/toolbar.css");
+@import url("blocks/toolbar/elements/toolbar__summary.css");
+
+/* pager */
+@import url("blocks/pager/pager.css");
+@import url("blocks/pager/elements/pager__button.css");
+@import url("blocks/pager/elements/pager__info.css");
+@import url("blocks/pager/modifiers/pager__button--current.css");
+
+/* callout */
+@import url("blocks/callout/callout.css");
+@import url("blocks/callout/elements/callout__title.css");
+@import url("blocks/callout/elements/callout__text.css");
+@import url("blocks/callout/modifiers/callout--info.css");
+
+/* faq */
+@import url("blocks/faq/faq.css");
+@import url("blocks/faq/elements/faq__item.css");
+@import url("blocks/faq/elements/faq__question.css");
+@import url("blocks/faq/elements/faq__answer.css");
+
+/* chart */
+@import url("blocks/chart/chart.css");
+@import url("blocks/chart/elements/chart__head.css");
+@import url("blocks/chart/elements/chart__title.css");
+@import url("blocks/chart/elements/chart__controls.css");
+@import url("blocks/chart/elements/chart__frame.css");
+@import url("blocks/chart/elements/chart__legend.css");
+@import url("blocks/chart/elements/chart__legend-item.css");
+@import url("blocks/chart/elements/chart__swatch.css");
+@import url("blocks/chart/elements/chart__conclusion.css");
+@import url("blocks/chart/elements/chart__fallback.css");
+@import url("blocks/chart/modifiers/chart__swatch--bev.css");
+@import url("blocks/chart/modifiers/chart__swatch--phev.css");
+@import url("blocks/chart/modifiers/chart__swatch--fcev.css");
+@import url("blocks/chart/modifiers/chart__swatch--scenario.css");
+@import url("blocks/chart/modifiers/chart__swatch--history.css");
+
+/* loader */
+@import url("blocks/loader/loader.css");
+
+/* notice */
+@import url("blocks/notice/notice.css");
+@import url("blocks/notice/modifiers/notice--error.css");
+
+/* compare */
+@import url("blocks/compare/compare.css");
+@import url("blocks/compare/elements/compare__head.css");
+@import url("blocks/compare/elements/compare__body.css");
+@import url("blocks/compare/elements/compare__row.css");
+@import url("blocks/compare/elements/compare__cell.css");
+@import url("blocks/compare/modifiers/compare__cell--indicator.css");
+@import url("blocks/compare/modifiers/compare__cell--value.css");
+
+/* breadcrumbs */
+@import url("blocks/breadcrumbs/breadcrumbs.css");
+@import url("blocks/breadcrumbs/elements/breadcrumbs__list.css");
+@import url("blocks/breadcrumbs/elements/breadcrumbs__item.css");
+
+/* facts */
+@import url("blocks/facts/facts.css");
+@import url("blocks/facts/elements/facts__row.css");
+@import url("blocks/facts/elements/facts__key.css");
+@import url("blocks/facts/elements/facts__value.css");
+
+/* steps */
+@import url("blocks/steps/steps.css");
+@import url("blocks/steps/elements/steps__item.css");
+
+/* glossary */
+@import url("blocks/glossary/glossary.css");
+@import url("blocks/glossary/elements/glossary__item.css");
+@import url("blocks/glossary/elements/glossary__term.css");
+@import url("blocks/glossary/elements/glossary__definition.css");
+
+/* modal */
+@import url("blocks/modal/modal.css");
+@import url("blocks/modal/elements/modal__backdrop.css");
+@import url("blocks/modal/elements/modal__dialog.css");
+@import url("blocks/modal/elements/modal__title.css");
+@import url("blocks/modal/elements/modal__body.css");
+@import url("blocks/modal/elements/modal__close.css");
+
+/* tag-list */
+@import url("blocks/tag-list/tag-list.css");
+@import url("blocks/tag-list/elements/tag-list__item.css");
+
+/* footer */
+@import url("blocks/footer/footer.css");
+@import url("blocks/footer/elements/footer__inner.css");
+@import url("blocks/footer/elements/footer__title.css");
+@import url("blocks/footer/elements/footer__text.css");
+@import url("blocks/footer/elements/footer__list.css");
+@import url("blocks/footer/elements/footer__link-button.css");
+@import url("blocks/footer/elements/footer__bottom.css");
