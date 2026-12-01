@@ -1,0 +1,2 @@
+.js .header__nav.header__nav--open { display: block; }
+@media (min-width: 900px) { .js .header__nav.header__nav--open { display: block; } }
