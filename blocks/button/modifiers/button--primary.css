@@ -1,0 +1,2 @@
+.button.button--primary { background: var(--color-primary); color: var(--color-on-dark); }
+.button.button--primary:hover { background: var(--color-secondary); color: var(--color-on-dark); }

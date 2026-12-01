@@ -1,0 +1,2 @@
+.steps__item { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--space-3); align-items: start; }
+.steps__item::before { content: counter(step); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-accent); color: var(--color-text); font-weight: 700; }

@@ -1,0 +1,5 @@
+.header__nav { flex-basis: 100%; padding-bottom: var(--space-3); }
+.js .header__nav { display: none; }
+@media (min-width: 900px) {
+  .header__nav, .js .header__nav { display: block; flex-basis: auto; padding-bottom: 0; }
+}

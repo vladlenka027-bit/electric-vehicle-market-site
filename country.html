@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточка страны — EV Market</title>
+  <meta name="description" content="Продажи электромобилей и доля в продажах новых легковых автомобилей по годам для выбранной страны.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page" data-page="country">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="header">
+  <div class="container header__inner">
+    <a class="header__logo" href="index.html">
+      <svg class="header__logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M36 8 L16 36 H29 L25 56 L48 26 H34 Z" fill="#FFC914"/></svg>
+      <span>EV Market</span>
+    </a>
+    <button class="header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+      <span class="header__burger-line"></span><span class="header__burger-line"></span><span class="header__burger-line"></span>
+    </button>
+    <nav class="nav header__nav" id="site-nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
+        <li class="nav__item"><a class="nav__link nav__link--current" href="countries.html" aria-current="page">Страны</a></li>
+        <li class="nav__item"><a class="nav__link" href="powertrains.html">Типы</a></li>
+        <li class="nav__item"><a class="nav__link" href="scenarios.html">Сценарии</a></li>
+        <li class="nav__item"><a class="nav__link" href="compare.html">Сравнение</a></li>
+        <li class="nav__item"><a class="nav__link" href="about.html">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+  <main class="page__main" id="main">
+    <section class="hero hero--dark hero--compact" aria-labelledby="hero-title">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a href="index.html">Главная</a></li>
+            <li class="breadcrumbs__item"><a href="countries.html">Каталог стран</a></li>
+            <li class="breadcrumbs__item" aria-current="page" data-bind="country-name">Страна</li>
+          </ol>
+        </nav>
+        <h1 class="hero__title" id="hero-title" data-bind="country-title">Карточка страны</h1>
+        <p class="hero__lead" data-bind="country-lead">Страна выбирается в каталоге: адрес страницы содержит параметр name.</p>
+        <p class="loader" role="status" data-loader="country">Загрузка данных…</p>
+        <p class="notice notice--error" role="alert" data-error="country" hidden>Не удалось загрузить данные. Проверьте подключение и обновите страницу.</p>
+        <div class="stats">
+          <div class="stat stat--on-dark">
+            <p class="stat__value" data-bind="country-sales">—</p>
+            <p class="stat__label">продажи легковых электромобилей за <span data-bind="last-year">2024</span> год</p>
+          </div>
+          <div class="stat stat--on-dark">
+            <p class="stat__value" data-bind="country-share">—</p>
+            <p class="stat__label">доля электромобилей в продажах новых легковых автомобилей</p>
+          </div>
+          <div class="stat stat--on-dark">
+            <p class="stat__value" data-bind="country-stock">—</p>
+            <p class="stat__label">парк электромобилей в эксплуатации</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sales-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="sales-title">Продажи по годам: BEV и PHEV</h2>
+          <p class="section__lead">Столбцы показывают число проданных новых легковых электромобилей за каждый год. Годы без записи в наборе отмечены как «нет данных».</p>
+        </div>
+        <figure class="chart" data-component="chart-sales">
+          <div class="chart__head">
+            <h3 class="chart__title">Продажи легковых электромобилей, штук</h3>
+            <button class="button button--ghost button--small" type="button" data-modal-open="modal-indicators">Расшифровка показателей</button>
+          </div>
+          <div class="chart__frame"><canvas id="chart-sales" role="img" aria-label="Столбчатая диаграмма продаж электромобилей по годам с разбивкой на BEV и PHEV"></canvas></div>
+          <ul class="chart__legend" aria-label="Легенда графика">
+            <li class="chart__legend-item"><span class="chart__swatch chart__swatch--bev"></span>BEV — аккумуляторные</li>
+            <li class="chart__legend-item"><span class="chart__swatch chart__swatch--phev"></span>PHEV — подключаемые гибриды</li>
+            <li class="chart__legend-item"><span class="chart__swatch chart__swatch--fcev"></span>FCEV — на топливных элементах</li>
+          </ul>
+          <figcaption class="chart__conclusion" data-bind="sales-conclusion"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="share-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="share-title">Доля электромобилей в продажах</h2>
+          <p class="section__lead">Линия показывает, какую часть новых легковых автомобилей страны составляют электромобили, в процентах.</p>
+        </div>
+        <figure class="chart" data-component="chart-share">
+          <div class="chart__head"><h3 class="chart__title">Доля электромобилей в продажах, %</h3></div>
+          <div class="chart__frame"><canvas id="chart-share" role="img" aria-label="Линейный график доли электромобилей в продажах новых легковых автомобилей по годам"></canvas></div>
+          <figcaption class="chart__conclusion" data-bind="share-conclusion"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="explain-title">
+      <div class="container split">
+        <div class="split__text">
+          <h2 class="section__title" id="explain-title">Как читать карточку</h2>
+          <p>Карточка строится по одному шаблону, поэтому показатели разных стран можно сопоставлять. Продажи — число новых легковых автомобилей, проданных за год: BEV, PHEV и FCEV вместе. Доля — часть электромобилей среди всех новых легковых автомобилей, продаваемых в стране за тот же год. Парк — число электромобилей, находящихся в эксплуатации.</p>
+          <p>Годы без данных помечаются как «нет данных» и не заменяются нулём: отсутствие записи не означает отсутствия продаж. Последний год ряда может быть предварительным и позже уточняться источником. Динамику одной страны удобнее оценивать по числу продаж, а положение страны среди других — по доле.</p>
+          <ul data-bind="country-facts"></ul>
+        </div>
+        <figure class="split__media">
+          <img src="images/market-640.webp" srcset="images/market-640.webp 640w, images/market-1280.webp 1280w" sizes="(min-width: 900px) 45vw, 100vw" width="1280" height="720" alt="Иллюстрация: столбчатая диаграмма с ростом продаж, столбцы разделены на два цвета по типам электромобилей" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="similar-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="similar-title">Похожие страны</h2>
+          <p class="section__lead">Страны того же региона с близкой долей электромобилей в продажах.</p>
+        </div>
+        <ul class="cards cards--three" id="similar-countries"></ul>
+        <p class="section__footer hero__actions">
+          <button class="button button--primary" type="button" data-action="favorite" aria-pressed="false">В избранное</button>
+          <a class="button button--ghost" href="compare.html" data-bind="compare-link">Сравнить с другой страной</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <h2 class="footer__title">Источник данных</h2>
+      <p class="footer__text">Международное энергетическое агентство (МЭА, IEA), Global EV Data Explorer 2025. Набор данных: <a href="https://www.kaggle.com/datasets/padmapiyush/global-electric-vehicle-dataset-2023" rel="noopener">Global Electric Vehicle Dataset</a> (Kaggle, автор padmapiyush), лист GEVO_EV_2025.</p>
+      <p class="footer__text">Лицензия и условия использования данных указаны на странице набора на Kaggle.</p>
+    </div>
+    <div>
+      <h2 class="footer__title">Ссылки</h2>
+      <ul class="footer__list">
+        <li><button class="footer__link-button" type="button" data-modal-open="modal-source">Источник и лицензия данных</button></li>
+        <li><a href="about.html">О данных и ограничениях</a></li>
+        <li><a href="https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer" rel="noopener">МЭА: Global EV Data Explorer</a></li>
+        <li><a href="https://github.com/vladlenka027-bit/electric-vehicle-market-site" rel="noopener">Репозиторий проекта</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom"><div class="container">Учебный информационный проект, 2026. Сайт не содержит прогнозов, рекомендаций по покупке автомобилей или инвестициям.</div></div>
+</footer>
+<div class="modal" id="modal-indicators" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-indicators-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-indicators-title">Что означают показатели</h2>
+    <div class="modal__body">
+      <p><strong>Продажи</strong> — число новых легковых электромобилей, проданных за год. Измеряются в штуках.</p>
+      <p><strong>Парк</strong> — число электромобилей, находящихся в эксплуатации. Измеряется в штуках и накапливает машины прошлых лет.</p>
+      <p><strong>Доля в продажах</strong> — процент электромобилей среди всех новых легковых автомобилей, проданных за год. Измеряется в процентах.</p>
+      <p>Штуки и проценты на одном графике не смешиваются. Если значения нет в наборе, на сайте выводится «нет данных», а не ноль.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="modal-types" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-types-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-types-title">Типы электромобилей</h2>
+    <div class="modal__body">
+      <p><strong>BEV</strong> — аккумуляторный электромобиль без двигателя внутреннего сгорания, заряжается от сети.</p>
+      <p><strong>PHEV</strong> — подключаемый гибрид: аккумулятор, заряжаемый от сети, и двигатель внутреннего сгорания.</p>
+      <p><strong>FCEV</strong> — электромобиль на топливных элементах: электричество вырабатывается из водорода на борту.</p>
+      <p>Суммарный показатель <strong>EV</strong> объединяет эти три типа. Обычные гибриды без подзарядки от сети в него не входят.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="modal-reading" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-reading-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-reading-title">Как читать график истории и сценария</h2>
+    <div class="modal__body">
+      <p>Сплошная линия — исторические данные: то, что уже было зафиксировано. Пунктирная линия — сценарий МЭА STEPS.</p>
+      <p>Сценарий показывает, к чему приводит заданный набор условий, а не то, что обязательно произойдёт. Поэтому он подписан «сценарий МЭА, не прогноз».</p>
+      <p>Для сценария в наборе есть одна точка — 2030 год. Пунктир лишь соединяет её с последним историческим годом.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="modal-source" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-source-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-source-title">Источник и лицензия данных</h2>
+    <div class="modal__body">
+      <p>Данные подготовлены Международным энергетическим агентством (МЭА) и опубликованы в наборе <a href="https://www.kaggle.com/datasets/padmapiyush/global-electric-vehicle-dataset-2023" rel="noopener">Global Electric Vehicle Dataset</a> на платформе Kaggle (автор padmapiyush). Сайт использует лист GEVO_EV_2025 из файла EV Data Explorer 2025.</p>
+      <p>Согласно служебному листу файла, данные получены на основе базы EV Volumes.</p>
+      <p>Лицензия и условия использования указаны на странице набора на Kaggle и на сайте МЭА. Перед повторным использованием данных эти условия нужно проверить.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+  <script src="js/nav.js" defer></script>
+  <script src="js/modal.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.footer__link-button {
+  padding: 0; background: none; border: 0; font: inherit; color: var(--color-on-dark);
+  text-decoration: underline; cursor: pointer; text-align: left;
+}
+.footer__link-button:hover { color: var(--color-accent); }

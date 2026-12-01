@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог стран — EV Market</title>
+  <meta name="description" content="Каталог стран с данными о продажах электромобилей: поиск, фильтр по региону, сортировка по доле и числу продаж.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page" data-page="countries">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="header">
+  <div class="container header__inner">
+    <a class="header__logo" href="index.html">
+      <svg class="header__logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M36 8 L16 36 H29 L25 56 L48 26 H34 Z" fill="#FFC914"/></svg>
+      <span>EV Market</span>
+    </a>
+    <button class="header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+      <span class="header__burger-line"></span><span class="header__burger-line"></span><span class="header__burger-line"></span>
+    </button>
+    <nav class="nav header__nav" id="site-nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
+        <li class="nav__item"><a class="nav__link nav__link--current" href="countries.html" aria-current="page">Страны</a></li>
+        <li class="nav__item"><a class="nav__link" href="powertrains.html">Типы</a></li>
+        <li class="nav__item"><a class="nav__link" href="scenarios.html">Сценарии</a></li>
+        <li class="nav__item"><a class="nav__link" href="compare.html">Сравнение</a></li>
+        <li class="nav__item"><a class="nav__link" href="about.html">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+  <main class="page__main" id="main">
+    <section class="hero hero--dark hero--compact" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__body">
+          <p class="hero__eyebrow">Каталог</p>
+          <h1 class="hero__title" id="hero-title">Каталог стран</h1>
+          <p class="hero__lead">В каталог вошли страны, по которым в наборе есть данные о продажах легковых электромобилей минимум за пять лет. Региональные и мировые агрегаты в каталог не включены, чтобы не смешивать страны с группами стран.</p>
+          <div class="field field--hero">
+            <label class="field__label" for="country-search">Поиск по названию страны</label>
+            <input class="field__control" type="search" id="country-search" name="q" autocomplete="off" placeholder="Например, Норвегия">
+            <span class="field__hint" style="color:var(--color-on-dark-muted)">Название можно вводить по-русски или по-английски.</span>
+          </div>
+        </div>
+        <figure class="hero__media">
+          <img src="images/countries-640.webp" srcset="images/countries-640.webp 640w, images/countries-1280.webp 1280w" sizes="(min-width: 900px) 45vw, 100vw" width="1280" height="720" alt="Иллюстрация: глобус с цветными точками, обозначающими страны" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="filters-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="filters-title">Фильтры и сортировка</h2>
+          <p class="section__lead">Страны можно отфильтровать по региону и отсортировать по названию, доле электромобилей в продажах или числу продаж. Карточки показывают значения за последний исторический год; если данных за него нет, выводится «нет данных». Региональная группировка составлена автором проекта и в исходном наборе отсутствует.</p>
+        </div>
+        <form class="toolbar" id="catalog-form" onsubmit="return false">
+          <div class="field">
+            <label class="field__label" for="filter-region">Регион</label>
+            <select class="field__control" id="filter-region" name="region">
+              <option value="">Все регионы</option>
+              <option>Европа</option>
+              <option>Азия и Океания</option>
+              <option>Северная Америка</option>
+              <option>Центральная и Южная Америка</option>
+              <option>Африка</option>
+              <option>Ближний Восток</option>
+              <option>Евразия</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sort-by">Сортировка</label>
+            <select class="field__control" id="sort-by" name="sort">
+              <option value="name">По названию</option>
+              <option value="share">По доле в продажах</option>
+              <option value="sales">По числу продаж</option>
+            </select>
+          </div>
+          <p class="toolbar__summary" id="catalog-summary" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="grid-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="grid-title">Список стран</h2>
+        <div data-component="country-grid">
+        <p class="loader" role="status" data-loader="countries">Загрузка данных…</p>
+        <p class="notice notice--error" role="alert" data-error="countries" hidden>Не удалось загрузить данные. Проверьте подключение и обновите страницу.</p>
+          <ul class="cards" id="country-grid"></ul>
+          <nav class="pager" id="country-pager" aria-label="Страницы каталога"></nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="callout-title">
+      <div class="container">
+        <aside class="callout" aria-labelledby="callout-title">
+          <h2 class="callout__title" id="callout-title">Почему число продаж и доля рынка рассказывают разное</h2>
+          <p class="callout__text">Число продаж показывает масштаб рынка, а доля — глубину перехода на электромобили. Китай продаёт больше всех: в 2024 году около 11,3 млн легковых электромобилей, то есть 48 % всех новых легковых автомобилей страны. Норвегия — небольшой рынок по числу машин, но на электромобили там пришлось 92 % продаж. Поэтому страну со скромными объёмами легко недооценить, если смотреть только на абсолютные цифры.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--cta" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 class="section__title" id="cta-title">Сравнить две страны</h2>
+        <p class="section__lead">Карточка страны содержит графики продаж и доли по годам. Любые две страны можно поставить рядом в таблице сравнения.</p>
+        <a class="button button--accent" href="compare.html">Перейти к сравнению</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <h2 class="footer__title">Источник данных</h2>
+      <p class="footer__text">Международное энергетическое агентство (МЭА, IEA), Global EV Data Explorer 2025. Набор данных: <a href="https://www.kaggle.com/datasets/padmapiyush/global-electric-vehicle-dataset-2023" rel="noopener">Global Electric Vehicle Dataset</a> (Kaggle, автор padmapiyush), лист GEVO_EV_2025.</p>
+      <p class="footer__text">Лицензия и условия использования данных указаны на странице набора на Kaggle.</p>
+    </div>
+    <div>
+      <h2 class="footer__title">Ссылки</h2>
+      <ul class="footer__list">
+        <li><button class="footer__link-button" type="button" data-modal-open="modal-source">Источник и лицензия данных</button></li>
+        <li><a href="about.html">О данных и ограничениях</a></li>
+        <li><a href="https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer" rel="noopener">МЭА: Global EV Data Explorer</a></li>
+        <li><a href="https://github.com/vladlenka027-bit/electric-vehicle-market-site" rel="noopener">Репозиторий проекта</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom"><div class="container">Учебный информационный проект, 2026. Сайт не содержит прогнозов, рекомендаций по покупке автомобилей или инвестициям.</div></div>
+</footer>
+<div class="modal" id="modal-indicators" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-indicators-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-indicators-title">Что означают показатели</h2>
+    <div class="modal__body">
+      <p><strong>Продажи</strong> — число новых легковых электромобилей, проданных за год. Измеряются в штуках.</p>
+      <p><strong>Парк</strong> — число электромобилей, находящихся в эксплуатации. Измеряется в штуках и накапливает машины прошлых лет.</p>
+      <p><strong>Доля в продажах</strong> — процент электромобилей среди всех новых легковых автомобилей, проданных за год. Измеряется в процентах.</p>
+      <p>Штуки и проценты на одном графике не смешиваются. Если значения нет в наборе, на сайте выводится «нет данных», а не ноль.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="modal-types" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-types-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-types-title">Типы электромобилей</h2>
+    <div class="modal__body">
+      <p><strong>BEV</strong> — аккумуляторный электромобиль без двигателя внутреннего сгорания, заряжается от сети.</p>
+      <p><strong>PHEV</strong> — подключаемый гибрид: аккумулятор, заряжаемый от сети, и двигатель внутреннего сгорания.</p>
+      <p><strong>FCEV</strong> — электромобиль на топливных элементах: электричество вырабатывается из водорода на борту.</p>
+      <p>Суммарный показатель <strong>EV</strong> объединяет эти три типа. Обычные гибриды без подзарядки от сети в него не входят.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="modal-reading" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-reading-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-reading-title">Как читать график истории и сценария</h2>
+    <div class="modal__body">
+      <p>Сплошная линия — исторические данные: то, что уже было зафиксировано. Пунктирная линия — сценарий МЭА STEPS.</p>
+      <p>Сценарий показывает, к чему приводит заданный набор условий, а не то, что обязательно произойдёт. Поэтому он подписан «сценарий МЭА, не прогноз».</p>
+      <p>Для сценария в наборе есть одна точка — 2030 год. Пунктир лишь соединяет её с последним историческим годом.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="modal-source" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-source-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-source-title">Источник и лицензия данных</h2>
+    <div class="modal__body">
+      <p>Данные подготовлены Международным энергетическим агентством (МЭА) и опубликованы в наборе <a href="https://www.kaggle.com/datasets/padmapiyush/global-electric-vehicle-dataset-2023" rel="noopener">Global Electric Vehicle Dataset</a> на платформе Kaggle (автор padmapiyush). Сайт использует лист GEVO_EV_2025 из файла EV Data Explorer 2025.</p>
+      <p>Согласно служебному листу файла, данные получены на основе базы EV Volumes.</p>
+      <p>Лицензия и условия использования указаны на странице набора на Kaggle и на сайте МЭА. Перед повторным использованием данных эти условия нужно проверить.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+  <script src="js/nav.js" defer></script>
+  <script src="js/modal.js" defer></script>
+</body>
+</html>

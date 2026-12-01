@@ -1,0 +1,3 @@
+.stat.stat--on-dark { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.25); box-shadow: none; }
+.stat--on-dark .stat__value { color: var(--color-on-dark); }
+.stat--on-dark .stat__label, .stat--on-dark .stat__note { color: var(--color-on-dark-muted); }
