@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мировой рынок электромобилей в цифрах — EV Market</title>
+  <meta name="description" content="Информационный сайт о мировом рынке электромобилей: продажи по странам, типы силовых установок и сценарий МЭА на открытых данных.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page" data-page="index">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="header">
+  <div class="container header__inner">
+    <a class="header__logo" href="index.html">
+      <svg class="header__logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0B6E4F"/><path d="M36 8 L16 36 H29 L25 56 L48 26 H34 Z" fill="#FFC914"/></svg>
+      <span>EV Market</span>
+    </a>
+    <button class="header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+      <span class="header__burger-line"></span><span class="header__burger-line"></span><span class="header__burger-line"></span>
+    </button>
+    <nav class="nav header__nav" id="site-nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link nav__link--current" href="index.html" aria-current="page">Главная</a></li>
+        <li class="nav__item"><a class="nav__link" href="countries.html">Страны</a></li>
+        <li class="nav__item"><a class="nav__link" href="powertrains.html">Типы</a></li>
+        <li class="nav__item"><a class="nav__link" href="scenarios.html">Сценарии</a></li>
+        <li class="nav__item"><a class="nav__link" href="compare.html">Сравнение</a></li>
+        <li class="nav__item"><a class="nav__link" href="about.html">О данных</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+  <main class="page__main" id="main">
+    <section class="hero hero--dark" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__body">
+          <p class="hero__eyebrow">Открытые данные МЭА · 2010–2024</p>
+          <h1 class="hero__title" id="hero-title">Мировой рынок электромобилей в цифрах</h1>
+          <p class="hero__lead">Информационный сайт показывает, как росли продажи легковых электромобилей в десятках стран. Данные взяты из открытого набора Международного энергетического агентства (МЭА) и разложены по странам, типам силовых установок и сценарию до 2030 года.</p>
+          <div class="stat stat--on-dark stat--large">
+            <p class="stat__value" data-bind="world-sales">—</p>
+            <p class="stat__label">легковых электромобилей продано в мире в <span data-bind="last-year">2024</span> году</p>
+            <p class="stat__note">BEV, PHEV и FCEV вместе</p>
+          </div>
+          <div class="hero__actions">
+            <a class="button button--accent" href="countries.html">Каталог стран</a>
+            <button class="button button--on-dark" type="button" data-modal-open="modal-indicators">Что означают показатели</button>
+          </div>
+        </div>
+        <figure class="hero__media">
+          <img src="images/hero-city-640.webp" srcset="images/hero-city-640.webp 640w, images/hero-city-1280.webp 1280w" sizes="(min-width: 900px) 45vw, 100vw" width="1280" height="720" alt="Иллюстрация: электромобиль едет по городской улице на фоне жилых домов" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="indicators-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="indicators-title">Три показателя мирового рынка</h2>
+          <p class="section__lead">Значения относятся к продажам новых легковых автомобилей за последний год ряда.</p>
+        </div>
+        <div class="stats" data-component="world-stats">
+          <div class="stat">
+            <p class="stat__value" data-bind="world-share">—</p>
+            <p class="stat__label">доля электромобилей в продажах новых легковых автомобилей</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value" data-bind="world-bev">—</p>
+            <p class="stat__label">продажи аккумуляторных электромобилей (BEV)</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value" data-bind="world-phev">—</p>
+            <p class="stat__label">продажи подключаемых гибридов (PHEV)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="market-title">
+      <div class="container split">
+        <div class="split__text">
+          <h2 class="section__title" id="market-title">Как устроен рынок электромобилей</h2>
+          <p>Рынок электромобилей складывается из трёх связанных частей: продаж новых автомобилей, парка уже эксплуатируемых машин и зарядной инфраструктуры. Продажи показывают, что покупают сегодня, парк — что реально ездит по дорогам, а зарядные точки определяют, насколько удобно такими машинами пользоваться.</p>
+          <p>В данных МЭА к электромобилям относят аккумуляторные (BEV), подключаемые гибриды (PHEV) и автомобили на топливных элементах (FCEV). Обычные гибриды без подзарядки от сети в эту статистику не входят. По объёму продаж с большим отрывом лидирует Китай, а по доле электромобилей в продажах впереди страны севера Европы.</p>
+        </div>
+        <figure class="split__media">
+          <img src="images/charger-640.webp" srcset="images/charger-640.webp 640w, images/charger-1280.webp 1280w" sizes="(min-width: 900px) 45vw, 100vw" width="1280" height="720" alt="Иллюстрация: электромобиль подключён к зарядной станции" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="leaders-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="leaders-title">Лидеры по доле электромобилей</h2>
+          <p class="section__lead">Доля показывает, какую часть новых легковых автомобилей страны составляют электромобили. Ниже три страны с наибольшей долей в последнем году.</p>
+        </div>
+        <div data-component="leaders">
+        <p class="loader" role="status" data-loader="leaders">Загрузка данных…</p>
+        <p class="notice notice--error" role="alert" data-error="leaders" hidden>Не удалось загрузить данные. Проверьте подключение и обновите страницу.</p>
+          <ul class="cards cards--three" id="leaders"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="faq-title">
+      <div class="container split split--reverse">
+        <div class="split__text">
+          <h2 class="section__title" id="faq-title">Чем отличаются BEV, PHEV и FCEV</h2>
+          <div class="faq">
+            <details class="faq__item">
+              <summary class="faq__question">Что такое BEV</summary>
+              <p class="faq__answer">Аккумуляторный электромобиль без двигателя внутреннего сгорания. Движется только на энергии аккумулятора, который заряжается от сети.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Что такое PHEV</summary>
+              <p class="faq__answer">Подключаемый гибрид. Сочетает заряжаемый от сети аккумулятор и двигатель внутреннего сгорания, поэтому ездит и на электричестве, и на топливе.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Что такое FCEV</summary>
+              <p class="faq__answer">Электромобиль на топливных элементах. Электричество для мотора вырабатывается из водорода прямо на борту; в продажах такие машины составляют малую долю.</p>
+            </details>
+          </div>
+          <p class="section__footer"><button class="button button--ghost button--small" type="button" data-modal-open="modal-types">Подробнее о типах</button></p>
+        </div>
+        <figure class="split__media">
+          <img src="images/scheme-800.webp" srcset="images/scheme-800.webp 800w, images/scheme-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="700" alt="Схема устройства BEV, PHEV и FCEV: у BEV аккумулятор питает электромотор, у PHEV к нему добавлен двигатель внутреннего сгорания, у FCEV электричество вырабатывает топливный элемент из водорода" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--cta" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 class="section__title" id="cta-title">Каталог стран</h2>
+        <p class="section__lead">Пятьдесят две страны с историей продаж не менее пяти лет: их можно искать, фильтровать и сортировать.</p>
+        <a class="button button--accent" href="countries.html">Перейти к каталогу</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <h2 class="footer__title">Источник данных</h2>
+      <p class="footer__text">Международное энергетическое агентство (МЭА, IEA), Global EV Data Explorer 2025. Набор данных: <a href="https://www.kaggle.com/datasets/padmapiyush/global-electric-vehicle-dataset-2023" rel="noopener">Global Electric Vehicle Dataset</a> (Kaggle, автор padmapiyush), лист GEVO_EV_2025.</p>
+      <p class="footer__text">Лицензия и условия использования данных указаны на странице набора на Kaggle.</p>
+    </div>
+    <div>
+      <h2 class="footer__title">Ссылки</h2>
+      <ul class="footer__list">
+        <li><button class="footer__link-button" type="button" data-modal-open="modal-source">Источник и лицензия данных</button></li>
+        <li><a href="about.html">О данных и ограничениях</a></li>
+        <li><a href="https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer" rel="noopener">МЭА: Global EV Data Explorer</a></li>
+        <li><a href="https://github.com/vladlenka027-bit/electric-vehicle-market-site" rel="noopener">Репозиторий проекта</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom"><div class="container">Учебный информационный проект, 2026. Сайт не содержит прогнозов, рекомендаций по покупке автомобилей или инвестициям.</div></div>
+</footer>
+<div class="modal" id="modal-indicators" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-indicators-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-indicators-title">Что означают показатели</h2>
+    <div class="modal__body">
+      <p><strong>Продажи</strong> — число новых легковых электромобилей, проданных за год. Измеряются в штуках.</p>
+      <p><strong>Парк</strong> — число электромобилей, находящихся в эксплуатации. Измеряется в штуках и накапливает машины прошлых лет.</p>
+      <p><strong>Доля в продажах</strong> — процент электромобилей среди всех новых легковых автомобилей, проданных за год. Измеряется в процентах.</p>
+      <p>Штуки и проценты на одном графике не смешиваются. Если значения нет в наборе, на сайте выводится «нет данных», а не ноль.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="modal-types" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-types-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-types-title">Типы электромобилей</h2>
+    <div class="modal__body">
+      <p><strong>BEV</strong> — аккумуляторный электромобиль без двигателя внутреннего сгорания, заряжается от сети.</p>
+      <p><strong>PHEV</strong> — подключаемый гибрид: аккумулятор, заряжаемый от сети, и двигатель внутреннего сгорания.</p>
+      <p><strong>FCEV</strong> — электромобиль на топливных элементах: электричество вырабатывается из водорода на борту.</p>
+      <p>Суммарный показатель <strong>EV</strong> объединяет эти три типа. Обычные гибриды без подзарядки от сети в него не входят.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="modal-reading" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-reading-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-reading-title">Как читать график истории и сценария</h2>
+    <div class="modal__body">
+      <p>Сплошная линия — исторические данные: то, что уже было зафиксировано. Пунктирная линия — сценарий МЭА STEPS.</p>
+      <p>Сценарий показывает, к чему приводит заданный набор условий, а не то, что обязательно произойдёт. Поэтому он подписан «сценарий МЭА, не прогноз».</p>
+      <p>Для сценария в наборе есть одна точка — 2030 год. Пунктир лишь соединяет её с последним историческим годом.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+<div class="modal" id="modal-source" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-source-title" tabindex="-1">
+    <h2 class="modal__title" id="modal-source-title">Источник и лицензия данных</h2>
+    <div class="modal__body">
+      <p>Данные подготовлены Международным энергетическим агентством (МЭА) и опубликованы в наборе <a href="https://www.kaggle.com/datasets/padmapiyush/global-electric-vehicle-dataset-2023" rel="noopener">Global Electric Vehicle Dataset</a> на платформе Kaggle (автор padmapiyush). Сайт использует лист GEVO_EV_2025 из файла EV Data Explorer 2025.</p>
+      <p>Согласно служебному листу файла, данные получены на основе базы EV Volumes.</p>
+      <p>Лицензия и условия использования указаны на странице набора на Kaggle и на сайте МЭА. Перед повторным использованием данных эти условия нужно проверить.</p>
+    </div>
+    <button class="button button--primary modal__close" type="button" data-modal-close>Закрыть</button>
+  </div>
+</div>
+  <script src="js/nav.js" defer></script>
+  <script src="js/modal.js" defer></script>
+</body>
+</html>
